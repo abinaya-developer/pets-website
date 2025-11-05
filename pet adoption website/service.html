@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Our Services - Flow</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family: "Poppins", sans-serif;
+    background-color: #fff3ee; /* light peach */
+    color: #333;
+  }
+
+ .top-popup {position: fixed;top: 34px;left: 50%;transform: translateX(-50%);background: linear-gradient(90deg, #ff5f5f, #ff8585);color: #fff;padding: 0 24px;border-radius: 24px;display: none;align-items: center;min-height: 54px;height: 56px;box-shadow: 0 6px 24px rgba(0,0,0,0.09);max-width: 540px;width: 90vw;z-index: 999;font-size: 15px;}
+  .top-popup.show{display:flex;}
+  .top-popup .popup-icon{width:32px;height:32px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-right:16px;}
+  .top-popup .close{margin-left:auto;cursor:pointer;font-weight:700;color:#fff;background:none;border:none;font-size:22px;opacity:.8;padding-left:18px;}
+  .top-popup .close:hover{color:#ffd3cf;}
+  header {background: #fff4ef;border-bottom: 1px solid #f6ebe7;}
+  .topbar-inner {display: flex;align-items: center;gap: 22px;justify-content: space-between;max-width: 980px;margin: 0 auto;padding: 12px 24px 0 24px;}
+  .brand {display: flex;align-items: center;gap: 10px;}
+  .brand img {width: 56px;height: 56px;border-radius: 50%;background: #fff;padding: 6px;box-shadow: 0 4px 18px rgba(0,0,0,0.06);}
+  .brand-title {font-family: 'Playfair Display', serif;font-size: 16px;color: #a78c54;font-weight: 700;letter-spacing: 0.5px;}
+   nav.main-nav ul {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 28px;
+  width: 100%;
+  padding-bottom: 4px;
+  margin: 0;
+  list-style: none;
+}
+   nav ul{display:flex;gap:30px;list-style:none;padding:0;margin:0;align-items:center;font-size:15px;}
+    nav a{color:#2b2b2b;text-decoration:none;opacity:0.95;}
+    .nav-active{color: rgb(253, 104, 104); font-weight: 700; border-bottom:2px solid #ff5f5f;}
+    nav a.active,nav a:hover{color:#ff5f5f;border-bottom:2px solid #ff5f5f;}
+      .topbar-actions {display: flex;align-items: center;gap: 14px;position:relative;}
+  .topbar-actions img.avatar {width: 38px;height: 38px;border-radius: 50%;object-fit: cover;border: 2px solid #ffd3cf;background: #fff;box-shadow: 0 2px 6px rgba(0,0,0,0.04);cursor:pointer;}
+  .icon-btn {display: inline-flex;align-items: center;justify-content: center;background: transparent;border: none;border-radius: 7px;width: 35px;height: 35px;cursor: pointer;border: 1px solid #ffd3cf;padding: 0;}
+  .searchbar-top {display: flex;justify-content: center;margin: 24px 0 15px 0;}
+  .searchbar-top .searchbar {width: 270px;display: flex;align-items: center;border-radius: 22px;background: #ffe9e6;padding: 7px 14px;border: 1px solid #ffd3cf;font-size: 15px;color: #333;box-shadow: 0 4px 12px rgba(0,0,0,0.04);}
+  .searchbar-top input {border: none;font-size: 15px;background: transparent;flex: 1;outline: none;padding: 8px 2px;}
+  .profile-dropdown {position: absolute;right: 0;top: 46px;background: white;border-radius: 8px;box-shadow: 0 10px 28px rgba(0,0,0,0.12);width: 190px;display: none;z-index: 60;overflow: hidden;}
+  .profile-dropdown.active { display: block; }
+  .profile-dropdown ul {list-style:none;margin:0;padding:8px 0;}
+  .profile-dropdown li {padding:10px 14px;font-size:14px;color:#333;cursor:pointer;}
+  .profile-dropdown li:hover {background: #fff0ef;color:#ff3b2f;}
+
+  .wrap{
+    max-width: 1200px;
+    margin: 30px auto 80px;
+    padding: 10px 20px 40px;
+    position: relative;
+  }
+
+  h1{
+    text-align:center;
+    color:#c54b36;
+    margin-bottom:26px;
+    font-size:26px;
+  }
+
+  /* The canvas that holds the curved connector */
+  .canvas{
+    position: relative;
+    width: 100%;
+    height: 760px; /* tall enough to place 3 rows */
+  }
+
+  /* SVG covers the whole canvas */
+  .connector-svg{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    z-index:1;
+    pointer-events:none;
+  }
+
+  /* Each service placed absolutely over the canvas */
+  .service {
+    position: absolute;
+    width: 38%; /* for left/right pairs */
+    max-width: 340px;
+    z-index:2;
+    display:flex;
+    align-items:flex-start;
+    gap:18px;
+  }
+
+  /* Smaller style for the centered bottom item */
+  .service.center {
+    width: 420px;
+    left:50%;
+    transform:translateX(-50%);
+  }
+
+  /* Circle image */
+  .img-wrap{
+    width:140px;
+    height:140px;
+    border-radius:50%;
+    overflow:hidden;
+    box-shadow:0 6px 18px rgba(0,0,0,0.08);
+    border:4px solid #fff;
+    background:#fff;
+    flex:0 0 140px;
+  }
+  .img-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+
+  .meta{
+    flex:1 1 auto;
+    align-self:center;
+  }
+
+  .label{
+    display:inline-block;
+    background:#f45a44;
+    color:#fff;
+    padding:6px 14px;
+    border-radius:25px;
+    font-weight:700;
+    font-size:14px;
+    margin-bottom:8px;
+  }
+
+  .desc{
+    color:#222;
+    font-size:13px;
+    line-height:1.55;
+  }
+
+  /* positions: top row (1 left, 2 right), middle row (3 left, 4 right), bottom centered (5) */
+  /* percentages tuned so the curved SVG passes nearby */
+  .s1{ left:6%;  top:6%; }      /* item 1 - left top */
+  .s2{ right:6%; top:6%; flex-direction:column-reverse; } /* item 2 - right top, image below text */
+  .s3{ left:8%;  top:42%; }     /* item 3 - left middle; content then image (we'll reverse order in markup) */
+  .s4{ right:8%; top:42%; flex-direction:column-reverse; } /* item 4 - right middle; image below content */
+  .s5{ left:50%; top:74%; transform:translateX(-50%); width:46%; max-width:420px; } /* centered bottom */
+
+  /* tweak text alignment near sides */
+  .s1 .meta,.s3 .meta{ text-align:left }
+  .s2 .meta,.s4 .meta{ text-align:right }
+  .s5 .meta{ text-align:center }
+
+
+  .bottom-logos {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 100px;
+      /* margin-top: 100px; */
+      padding-bottom: 50px;
+      /* border-top: 1px solid #d87c6e; */
+      padding-top: 40px;
+    }
+
+    .bottom-item {
+      text-align: center;
+      font-weight: 600;
+      color: #b23b2e;
+      font-size: 14px;
+    }
+
+    .bottom-item img {
+      width: 70px;
+      height: 70px;
+      display: block;
+      margin: 0 auto 10px;
+    }
+
+    @media (max-width: 768px) {
+      .service {
+        flex-direction: column !important;
+        text-align: center;
+      }
+
+      .service img {
+        width: 120px;
+        height: 120px;
+      }
+
+      .bottom-logos {
+        flex-direction: column;
+        gap: 40px;
+      }
+    }
+
+     .footer {
+  background: linear-gradient(to right, #f6362e, #fc5757);
+  color: white;
+  font-family: 'Nunito', sans-serif;
+  padding: 30px 40px;
+ 
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 10px;
+ margin:30px 200px;
+}
+
+.footer-logo img {
+  width: 70px;
+  margin-bottom: 10px;
+}
+
+.footer-logo p {
+  font-size: 14px;
+  color: #fff;
+}
+
+.footer-section h4,
+.footer-social h4 {
+  font-weight: 700;
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+
+.footer-section ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-section ul li {
+  margin: 4px 0;
+}
+
+.footer-section ul li a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.footer-section ul li a:hover {
+  text-decoration: underline;
+}
+
+.footer-social .social-icons {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.footer-social .social-icons img {
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: white;
+  padding: 3px;
+}
+
+.footer-pet img {
+  width: 80px;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 13px;
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  padding-top: 10px;
+}
+
+@media (max-width: 900px) {
+  .footer-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-social .social-icons {
+    justify-content: center;
+  }
+}
+  /* responsive: stack vertically, show vertical dotted path */
+  @media (max-width:900px){
+    .canvas{ height:auto }
+    .connector-svg{ display:none } /* hide horizontal svg on small screens */
+    .service{
+      position:relative;
+      width:92%;
+      max-width:720px;
+      margin:18px auto;
+      flex-direction:row; /* default: image left text right */
+      align-items:center;
+    }
+    .service.s2, .service.s4{ flex-direction:row; } /* maintain same order on mobile */
+    .service.center{ transform:none; left:auto; }
+  }
+
+  /* heading spacing */
+  .spacer{ height:10px }
+
+
+  /* Tablet screens (up to 900px wide) */
+@media (max-width: 900px) {
+  .canvas {
+    height: auto; /* allow height to adjust for stacked layout */
+  }
+  .connector-svg {
+    display: none; /* hide complex SVG lines on smaller screens */
+  }
+  .service {
+    position: relative !important;
+    width: 90% !important;
+    max-width: 720px;
+    margin: 18px auto;
+    flex-direction: row !important; /* image left, content right */
+    text-align: center;
+    align-items: center;
+  }
+  .service.s2, .service.s4 {
+    flex-direction: row !important; /* override column-reverse on smaller */
+  }
+  .service.center {
+    transform: none !important;
+    left: auto !important;
+  }
+  .service .img-wrap {
+    width: 120px !important;
+    height: 120px !important;
+  }
+  .meta {
+    text-align: center !important;
+  }
+  nav.main-nav ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+  }
+  .footer-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin: 20px 24px;
+  }
+  .footer-social .social-icons {
+    justify-content: center;
+  }
+}
+
+/* Mobile screens (up to 480px wide) */
+@media (max-width: 480px) {
+  .service .img-wrap {
+    width: 100px !important;
+    height: 100px !important;
+  }
+  .service {
+    width: 95% !important;
+  }
+  h1 {
+    font-size: 22px;
+  }
+  .desc {
+    font-size: 12px !important;
+  }
+  nav.main-nav ul {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+/* Extra small phones (up to 360px wide) */
+@media (max-width: 360px) {
+  .service .img-wrap {
+    width: 80px !important;
+    height: 80px !important;
+  }
+  .desc {
+    font-size: 11px !important;
+  }
+  h1 {
+    font-size: 20px;
+  }
+}
+
+</style>
+</head>
+<body>
+  <div class="top-popup" id="topPopup" role="status" aria-live="polite">
+  <span class="popup-icon">
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+      <circle cx="10" cy="10" r="10" fill="#22c55e"/>
+      <path d="M6 10.5l2.5 3 5-6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </span>
+  <span>
+    <strong>Congratulations!</strong> Your adoption request was successful — a new furry friend is waiting for you.
+  </span>
+  <button class="close" id="closeTopPopup" title="Close">&times;</button>
+</div>
+ <header>
+  <div class="topbar-inner">
+    <div class="brand">
+      <img src="images/logo.png" alt="Petyz Logo">
+      <span class="brand-title">PETYZ PAWS</span>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+            <li><a href="pets.html">Pets</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="service.html"  class="nav-active">Services</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="help.html">Help</a></li>
+      </ul>
+    </nav>
+    <div class="topbar-actions" style="position:relative;">
+      <img src="images/header profile.png" id="profileBtn" alt="profile" class="avatar">
+      <div class="profile-dropdown" id="profileDropdown">
+        <ul>
+         <li id="mProfile">Account Profile</li>
+              <li id="mProfile">My Pet Adoption</li>
+              <li id="mProfile">Favorite list</li>
+              <li id="mSettings">pets</li>
+              <li id="mLogout">Logout</li>
+        </ul>
+      </div>
+      <button class="icon-btn" title="Wishlist">
+            <a href="wishlist-icon.html"><svg viewBox="0 0 24 24" fill="none" width="22" height="22"><path d="M12 20.8C11.5 20.8 3 14.2 3 8.3C3 5.4 5.4 3 8.3 3C10 3 11.6 3.9 12 5.2C12.4 3.9 14 3 15.7 3C18.6 3 21 5.4 21 8.3C21 14.2 12.5 20.8 12 20.8Z" stroke="#ff3b2f" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span>
+      </button>
+      <button class="icon-btn" title="Notification">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" id="silentBtn">
+          <path d="M17 17v-5a5 5 0 0 0-10 0v5a3 3 0 0 0 3 3h4a3 3 0 0 0 3-3z" stroke="#ff3b2f" stroke-width="1.5"/>
+          <path d="M8 17v-5a4 4 0 0 1 8 0v5" stroke="#ff3b2f" stroke-width="1.5"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="searchbar-top">
+  <div class="searchbar">
+    <input type="text" placeholder="Search">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+      <circle cx="11" cy="11" r="7" stroke="#ff3b2f" stroke-width="2"/>
+      <path d="M21 21l-5-5" stroke="#ff3b2f" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </div>
+</div>
+          <div class="profile-dropdown" id="profileDropdown" aria-hidden>
+            <ul>
+              <li id="mProfile">Account Profile</li>
+              <li id="mProfile">My Pet Adoption</li>
+              <li id="mProfile">Favorite list</li>
+              <li id="mSettings">pets</li>
+              <li id="mLogout">Logout</li>
+            </ul>
+          </div>
+        </div>
+       
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <h1>🐾 Our Services</h1>
+
+    <div class="canvas" id="canvas">
+
+      <!-- Curved dotted SVG path (single continuous path) -->
+      <!-- The path runs roughly through the places of the five items.
+           If you need pixel-perfect adjustments, change control points (the numbers) -->
+      <svg class="connector-svg" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+            <feDropShadow dx="0" dy="0" stdDeviation="0.6" flood-color="#f45a44" flood-opacity="0.15"/>
+          </filter>
+        </defs>
+
+        <!-- dotted curved path -->
+        <path d="
+          M 140 140
+          C 260 120, 520 90, 740 160
+          C 880 200, 920 260, 820 300
+          C 720 340, 600 380, 420 460
+          C 300 520, 360 600, 620 680
+        "
+          fill="none"
+          stroke="#f45a44"
+          stroke-width="3"
+          stroke-dasharray="8 7"
+          stroke-linecap="round"
+          filter="url(#soft)"
+        />
+      </svg>
+
+      <!-- ---------- Service 1 (left top) ---------- -->
+      <div class="service s1" style="">
+        <div class="img-wrap">
+          <img src="images/2kittens.png" alt="Foster Care">
+        </div>
+        <div class="meta">
+          <div class="label">1. Foster Care Support</div>
+          <div class="desc">Not ready for full-time adoption? Become a foster parent. We provide guidance, food, and medical support while you offer a temporary loving home for cats in need.</div>
+        </div>
+      </div>
+
+      <!-- ---------- Service 2 (right top) - image below content ---------- -->
+      <div class="service s2" style="">
+        <div class="meta">
+          <div class="label">2. Cat Adoption &amp; Matching</div>
+          <div class="desc">We help you find the perfect feline companion based on your lifestyle, home environment, and preferences. Whether you’re looking for a playful kitten or a calm senior cat, we ensure a loving match.</div>
+        </div>
+        <div class="img-wrap" style="margin-top:18px">
+          <img src="images/1kitten.png" alt="Adoption">
+        </div>
+      </div>
+
+      <!-- ---------- Service 3 (left middle) - content then image ---------- -->
+      <div class="service s3" style="">
+        <div class="meta">
+          <div class="label">3. Veterinary Care &amp; Health Checkups</div>
+          <div class="desc">Every cat under our care receives vaccinations, microchipping, and thorough health screenings. We partner with trusted vets to provide ongoing support after adoption.</div>
+        </div>
+        <div class="img-wrap" style="margin-left:16px">
+          <img src="images/family kittens.png" alt="Vet Care">
+        </div>
+      </div>
+
+      <!-- ---------- Service 4 (right middle) - image below content ---------- -->
+      <div class="service s4" style="">
+        <div class="meta">
+          <div class="label">4. Behavioral Training &amp; Guidance</div>
+          <div class="desc">Our team offers tips and training sessions to help cats adjust to their new homes. From litter training to socialization, we ensure a smooth transition.</div>
+        </div>
+        <div class="img-wrap" style="margin-top:18px">
+          <img src="images/see kitten.png" alt="Training">
+        </div>
+      </div>
+
+      <!-- ---------- Service 5 (center bottom) ---------- -->
+      <div class="service s5 center" style="">
+        <div class="img-wrap">
+          <img src="images/blak and sandal kittens.png" alt="Post Adoption">
+        </div>
+        <div class="meta">
+          <div class="label">5. Post-Adoption Support</div>
+          <div class="desc">Adoption doesn’t end with paperwork. We stay connected, offering advice, resources, and a caring community for all cat parents.</div>
+        </div>
+      </div>
+
+    </div> <!-- canvas -->
+  </div> <!-- wrap -->
+
+   <div class="bottom-logos">
+    <div class="bottom-item">
+      <img src="images/dogiess.png" alt="Rescue Center">
+      City Animal Rescue Center
+    </div>
+    <div class="bottom-item">
+      <img src="images/doc 2.png" alt="Cats Forever">
+      Cats Forever Foundation
+    </div>
+    <div class="bottom-item">
+      <img src="images/doc i.png" alt="Vet Hospital">
+      PetCare Veterinary Hospital
+    </div>
+  </div>
+
+
+   <footer class="footer">
+  <div class="footer-container">
+    <!-- Logo -->
+    <div class="footer-logo">
+      <img src="images/logo.png" alt="Petyz Logo" />
+      <p>Adopt Happiness, One Pet at a Time</p>
+    </div>
+
+    <!-- About Us -->
+    <div class="footer-section">
+      <h4>About Us</h4>
+      <ul>
+        <li><a href="#">Who We Are</a></li>
+        <li><a href="#">Our Mission</a></li>
+        <li><a href="#">How It Works</a></li>
+        <li><a href="#">Success Stories</a></li>
+      </ul>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="footer-section">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">Browse Pets</a></li>
+        <li><a href="#">Adopt a Pet</a></li>
+        <li><a href="#">Donate</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact & Social -->
+    <div class="footer-section">
+      <h4>Contact & Social</h4>
+      <p>123 Pet Street, Chennai, TN</p>
+      <p>+91-90000-12345</p>
+      <p>hello@pawfeetmatch.com</p>
+      <p>+91 12345 67890</p>
+    </div>
+
+    <!-- Follow Us On -->
+    <div class="footer-social">
+      <h4>Follow Us On :</h4>
+      <div class="social-icons">
+        <a href="#"><img src="images/f.png" alt="Facebook"></a>
+        <a href="#"><img src="images/i.jpg" alt="Instagram"></a>
+        <a href="#"><img src="images/t.png" alt="Twitter"></a>
+        <a href="#"><img src="images/y.jpg" alt="YouTube"></a>
+      </div>
+    </div>
+
+    <!-- Pet Image -->
+    <div class="footer-pet">
+      <img src="images/footer img.png" alt="Pet Image" />
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Petyz Match. All rights reserved. | Terms & Conditions | Privacy Policy</p>
+  </div>
+</footer>
+<script>
+  // Profile dropdown toggle and outside click close
+  const profileBtn = document.getElementById('profileBtn');
+  const profileDropdown = document.getElementById('profileDropdown');
+  if(profileBtn && profileDropdown){
+    profileBtn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      profileDropdown.classList.toggle('active');
+    });
+    document.addEventListener('click', function(e) {
+      if (profileDropdown.classList.contains('active') &&
+          !profileDropdown.contains(e.target) &&
+          e.target !== profileBtn) {
+        profileDropdown.classList.remove('active');
+      }
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === "Escape") {
+        profileDropdown.classList.remove('active');
+      }
+    });
+  }
+  // Silent button opens top popup
+  const topPopup = document.getElementById('topPopup');
+  const silentBtn = document.getElementById('silentBtn');
+  const closeTopPopup = document.getElementById('closeTopPopup');
+  if (silentBtn && topPopup && closeTopPopup) {
+    silentBtn.addEventListener('click', () => {
+      topPopup.classList.add('show');
+      window.clearTimeout(window._popupTimeout);
+      window._popupTimeout = setTimeout(() => {
+        topPopup.classList.remove('show');
+      }, 6000);
+    });
+    closeTopPopup && closeTopPopup.addEventListener('click', () => {
+      topPopup.classList.remove('show');
+    });
+  }</script>
+
+</body>
+</html>

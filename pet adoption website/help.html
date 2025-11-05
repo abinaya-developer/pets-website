@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>PETYZ | Help</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  body {
+    font-family: "Nunito", "Playfair Display", Arial, sans-serif;
+    background: #fff8f5;
+    color: #2b2b2b;
+    margin: 0;
+  }
+  .top-popup {position: fixed;top: 34px;left: 50%;transform: translateX(-50%);background: linear-gradient(90deg, #ff5f5f, #ff8585);color: #fff;padding: 0 24px;border-radius: 24px;display: none;align-items: center;min-height: 54px;height: 56px;box-shadow: 0 6px 24px rgba(0,0,0,0.09);max-width: 540px;width: 90vw;z-index: 999;font-size: 15px;}
+  .top-popup.show{display:flex;}
+  .top-popup .popup-icon{width:32px;height:32px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-right:16px;}
+  .top-popup .close{margin-left:auto;cursor:pointer;font-weight:700;color:#fff;background:none;border:none;font-size:22px;opacity:.8;padding-left:18px;}
+  .top-popup .close:hover{color:#ffd3cf;}
+  header {background: #fff4ef;border-bottom: 1px solid #f6ebe7;}
+  .topbar-inner {display: flex;align-items: center;gap: 22px;justify-content: space-between;max-width: 980px;margin: 0 auto;padding: 12px 24px 0 24px;}
+  .brand {display: flex;align-items: center;gap: 10px;}
+  .brand img {width: 56px;height: 56px;border-radius: 50%;background: #fff;padding: 6px;box-shadow: 0 4px 18px rgba(0,0,0,0.06);}
+  .brand-title {font-family: 'Playfair Display', serif;font-size: 16px;color: #a78c54;font-weight: 700;letter-spacing: 0.5px;}
+   nav.main-nav ul {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 28px;
+  width: 100%;
+  padding-bottom: 4px;
+  margin: 0;
+  list-style: none;
+}
+   nav ul{display:flex;gap:30px;list-style:none;padding:0;margin:0;align-items:center;font-size:15px;}
+    nav a{color:#2b2b2b;text-decoration:none;opacity:0.95;}
+    .nav-active{color: rgb(253, 104, 104); font-weight: 700; border-bottom:2px solid #ff5f5f;}
+    nav a.active,nav a:hover{color:#ff5f5f;border-bottom:2px solid #ff5f5f;}
+      .topbar-actions {display: flex;align-items: center;gap: 14px;position:relative;}
+  .topbar-actions img.avatar {width: 38px;height: 38px;border-radius: 50%;object-fit: cover;border: 2px solid #ffd3cf;background: #fff;box-shadow: 0 2px 6px rgba(0,0,0,0.04);cursor:pointer;}
+  .icon-btn {display: inline-flex;align-items: center;justify-content: center;background: transparent;border: none;border-radius: 7px;width: 35px;height: 35px;cursor: pointer;border: 1px solid #ffd3cf;padding: 0;}
+  .searchbar-top {display: flex;justify-content: center;margin: 24px 0 15px 0;}
+  .searchbar-top .searchbar {width: 270px;display: flex;align-items: center;border-radius: 22px;background: #ffe9e6;padding: 7px 14px;border: 1px solid #ffd3cf;font-size: 15px;color: #333;box-shadow: 0 4px 12px rgba(0,0,0,0.04);}
+  .searchbar-top input {border: none;font-size: 15px;background: transparent;flex: 1;outline: none;padding: 8px 2px;}
+  .profile-dropdown {position: absolute;right: 0;top: 46px;background: white;border-radius: 8px;box-shadow: 0 10px 28px rgba(0,0,0,0.12);width: 190px;display: none;z-index: 60;overflow: hidden;}
+  .profile-dropdown.active { display: block; }
+  .profile-dropdown ul {list-style:none;margin:0;padding:8px 0;}
+  .profile-dropdown li {padding:10px 14px;font-size:14px;color:#333;cursor:pointer;}
+  .profile-dropdown li:hover {background: #fff0ef;color:#ff3b2f;}
+  .help-main {max-width: 750px;margin: 0 auto;padding-top: 14px;padding-bottom: 26px;}
+  .help-title {font-family: 'Playfair Display', serif;color: #d84c3b;font-size: 23px;text-align: center;font-weight: 700;margin-bottom: 7px;}
+  .help-intro {text-align: center;font-size: 14px;margin-bottom: 21px;color: #333;}
+  .help-top-row {display: flex;justify-content: center;gap: 40px;align-items: flex-start;margin-bottom: 35px;}
+  .help-faq-block {flex:1 1 0;min-width:210px;}
+  .help-faq-block ul {margin:0 0 5px 0;padding:0 0 0 20px;}
+  .help-help-imgbox {flex-shrink:0;}
+  .help-help-imgbox img {width: 110px; height:130px; border-radius: 22px; object-fit: cover; background:#fff; box-shadow:0 4px 12px rgba(0,0,0,0.11);}
+  .help-centerblock-title { margin-top: 23px; text-align: center; font-family:'Playfair Display',serif; font-weight:700; color:#e45e3d; font-size: 18px;}
+  .help-centerblock-desc {text-align: center; font-size: 14px; margin-bottom:7px;}
+  .help-guidance-list{max-width:340px;font-size:13px;background:#fffaf7;border-radius:17px;padding:11px 18px 10px 24px;margin:8px auto 22px auto;color:#3b2922;box-shadow:0 1px 11px rgba(0,0,0,0.03);}
+  .help-guidance-list ul{margin:4px 0 0 12px;padding: 0;}
+  .help-circles-row {display: flex;justify-content: center;gap: 46px;margin: 38px 0 11px;}
+  .help-circ-block { width: 152px; display:flex; flex-direction:column;align-items:center;}
+  .help-circ-img {width: 84px; height: 84px; background: #fff; border-radius: 50%; overflow: hidden; box-shadow: 0 4px 14px rgba(0,0,0,0.09); margin-bottom: 10px; display: flex; align-items: center; justify-content: center;}
+  .help-circ-img img {width: 100%; height: 100%; object-fit: cover;}
+  .help-circ-title {font-size:15px;font-family:'Playfair Display',serif;color:#b84020;font-weight:700;margin-bottom:2px;text-align:center;}
+  .help-circ-desc {font-size:13.2px;text-align:center;color:#46342a;}
+  .footer {background: linear-gradient(to right, #f6362e, #fc5757);color: white;font-family: 'Nunito', sans-serif;padding: 30px 40px;margin-top: 50px;}
+  .footer-container {display: flex;justify-content: space-between;align-items: flex-start;flex-wrap: wrap;gap: 10px;margin:30px 200px;}
+  .footer-logo img { width: 70px; margin-bottom: 10px;}
+  .footer-logo p { font-size: 14px; color: #fff;}
+  .footer-section h4, .footer-social h4 { font-weight: 700; margin-bottom: 10px; font-size: 16px;}
+  .footer-section ul { list-style: none; padding: 0; margin: 0;}
+  .footer-section ul li { margin: 4px 0;}
+  .footer-section ul li a { color: #fff; text-decoration: none; font-size: 14px;}
+  .footer-section ul li a:hover { text-decoration: underline;}
+  .footer-social .social-icons { display: flex; gap: 10px; margin-top: 8px;}
+  .footer-social .social-icons img { width: 25px; height: 25px; border-radius: 50%; background: white; padding: 3px;}
+  .footer-pet img { width: 80px;}
+  .footer-bottom { text-align: center; margin-top: 30px; font-size: 13px; border-top: 1px solid rgba(255, 255, 255, 0.3); padding-top: 10px;}
+  .partner-section-title {font-family: 'Playfair Display', serif;text-align: center;font-size: 18px;color: #cf4432;margin: 25px 0 10px 0;font-weight: 700;letter-spacing:.3px;}
+  .contact-partners {display: flex;align-items: flex-end;justify-content: center;gap: 90px;margin-bottom: 10px;}
+  .contact-partner {text-align: center;color: #c84b3a;font-weight: 700;font-size: 15px;}
+  .contact-partner img {width: 60px;height: 60px;margin-bottom: 7px;display: block;margin-left: auto;margin-right: auto;}
+  @media (max-width: 900px) {
+    .help-main{max-width:98vw;}
+    .help-circles-row{ gap:14px;}
+    .contact-partners{gap:30px;}
+    .footer-container { flex-direction: column; align-items: center; text-align: center;} 
+    .footer-social .social-icons { justify-content: center;} 
+  }
+  @media (max-width: 650px){
+    .help-top-row{flex-direction:column;gap:8px;align-items:center;}
+    .help-faq-block,.help-help-imgbox{width:98vw;}
+    .help-main,.help-guidance-list{padding-top:7px;}
+    .help-circles-row,.contact-partners{flex-direction:column;gap:10px;align-items:center;}
+  }
+
+  /* Large tablets and below */
+@media (max-width: 900px) {
+  .help-main {
+    max-width: 98vw;
+    padding-left: 3vw;
+    padding-right: 3vw;
+  }
+  .help-top-row {
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+  }
+  .help-faq-block,
+  .help-help-imgbox {
+    width: 100%;
+    max-width: 350px;
+  }
+  .help-circles-row {
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .contact-partners {
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+  .footer-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin: 20px 24px;
+  }
+  .footer-social .social-icons {
+    justify-content: center;
+  }
+}
+
+/* Small tablets and large phones */
+@media (max-width: 650px) {
+  .help-top-row {
+    gap: 12px;
+    padding: 0 4vw;
+  }
+  .help-faq-block,
+  .help-help-imgbox {
+    width: 98vw;
+  }
+  .help-main,
+  .help-guidance-list {
+    padding-top: 7px;
+  }
+  .help-circles-row,
+  .contact-partners {
+    flex-direction: column;
+    gap: 14px;
+    align-items: center;
+  }
+  .help-circ-block {
+    width: 150px;
+  }
+}
+
+/* Mobile phones */
+@media (max-width: 480px) {
+  .help-title {
+    font-size: 20px;
+  }
+  .help-intro {
+    font-size: 13px;
+  }
+  .help-circ-title {
+    font-size: 14px;
+  }
+  .help-circ-desc,
+  .help-guidance-list {
+    font-size: 12px;
+  }
+  nav.main-nav ul {
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+  }
+  .topbar-inner {
+    padding: 12px 12px 0 12px;
+  }
+  .footer-container {
+    margin: 15px 12px;
+  }
+}
+
+/* Extra small phones */
+@media (max-width: 360px) {
+  .help-title {
+    font-size: 18px;
+  }
+  .help-circ-title {
+    font-size: 13px;
+  }
+  .help-intro {
+    font-size: 12px;
+  }
+}
+
+</style>
+</head>
+<body>
+<div class="top-popup" id="topPopup" role="status" aria-live="polite">
+  <span class="popup-icon">
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+      <circle cx="10" cy="10" r="10" fill="#22c55e"/>
+      <path d="M6 10.5l2.5 3 5-6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </span>
+  <span>
+    <strong>Congratulations!</strong> Your adoption request was successful — a new furry friend is waiting for you.
+  </span>
+  <button class="close" id="closeTopPopup" title="Close">&times;</button>
+</div>
+<header>
+  <div class="topbar-inner">
+    <div class="brand">
+      <img src="images/logo.png" alt="Petyz Logo">
+      <span class="brand-title">PETYZ PAWS</span>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+            <li><a href="pets.html">Pets</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="service.html">Services</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="help.html" class="nav-active">Help</a></li>
+      </ul>
+    </nav>
+    <div class="topbar-actions" style="position:relative;">
+      <img src="images/header profile.png" id="profileBtn" alt="profile" class="avatar">
+      <div class="profile-dropdown" id="profileDropdown">
+        <ul>
+          <li id="mProfile">Account Profile</li>
+              <li id="mProfile">My Pet Adoption</li>
+              <li id="mProfile">Favorite list</li>
+              <li id="mSettings">pets</li>
+              <li id="mLogout">Logout</li>
+        </ul>
+      </div>
+      <button class="icon-btn" title="Wishlist">
+            <a href="wishlist-icon.html"><svg viewBox="0 0 24 24" fill="none" width="22" height="22"><path d="M12 20.8C11.5 20.8 3 14.2 3 8.3C3 5.4 5.4 3 8.3 3C10 3 11.6 3.9 12 5.2C12.4 3.9 14 3 15.7 3C18.6 3 21 5.4 21 8.3C21 14.2 12.5 20.8 12 20.8Z" stroke="#ff3b2f" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span>
+      </button>
+      <button class="icon-btn" title="Notification">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" id="silentBtn">
+          <path d="M17 17v-5a5 5 0 0 0-10 0v5a3 3 0 0 0 3 3h4a3 3 0 0 0 3-3z" stroke="#ff3b2f" stroke-width="1.5"/>
+          <path d="M8 17v-5a4 4 0 0 1 8 0v5" stroke="#ff3b2f" stroke-width="1.5"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="searchbar-top">
+  <div class="searchbar">
+    <input type="text" placeholder="Search">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+      <circle cx="11" cy="11" r="7" stroke="#ff3b2f" stroke-width="2"/>
+      <path d="M21 21l-5-5" stroke="#ff3b2f" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </div>
+</div>
+<div class="help-main">
+  <div class="help-title">Help</div>
+  <div class="help-intro">
+    We're here to make your adoption journey smooth and joyful. Explore our resources below to get answers and assistance whenever you need it.
+  </div>
+  <div class="help-top-row">
+    <div class="help-faq-block">
+      <b>Frequently Asked Questions (FAQ)</b>
+      <ul>
+        <li>How do I adopt a pet? — Learn the step-by-step adoption process.</li>
+        <li>What adoption papers are required? — Checklist of ID proof and vet references.</li>
+        <li>Can I adopt if I live in quarantine? — Tips on choosing the right pet for your lifestyle.</li>
+        <li>What are the adoption fees? — Breakdown of costs and what they cover.</li>
+      </ul>
+    </div>
+    <div class="help-help-imgbox">
+      <img src="images/cute dog and cat.png" alt="Help FAQ"/>
+    </div>
+  </div>
+  
+  <div class="help-centerblock-title">Adoption Guidance<div class="help-help-imgbox">
+      <img src="images/Creatividad ilimitada, ¡deja volar tu imaginación! 2.png" alt="Help FAQ"/>
+    </div></div>
+  <div class="help-guidance-list">
+    <b>Pet Care Starter Kit</b> (feeding, grooming, vaccination)<br>
+    Adjustment Tips (helping pets settle into new homes)<br>
+    Training Resources (house training, socialization, behavior)
+  </div>
+  <div class="help-circles-row">
+    <div class="help-circ-block">
+      <div class="help-circ-img"><img src="images/cat with dog.png" alt="Cat FAQ" /></div>
+      <div class="help-circ-title">Post-Adoption Support</div>
+      <div class="help-circ-desc">
+        Access to our 24/7 veterinary helpline<br>
+        Online community forum to connect with other adopters<br>
+        Follow-up check-ins from our adoption team
+      </div>
+    </div>
+    <div class="help-circ-block">
+      <div class="help-circ-img"><img src="images/gang with dog.png" alt="Adoption Group" /></div>
+      <!-- <div class="help-circ-title">Emergency Help</div>
+      <div class="help-circ-desc">
+        Lost Pet Reporting<br>
+        24-Hour Vet & Emergency Contacts<br>
+        Local Shelter Finder
+      </div> -->
+    </div>
+    <div class="help-circ-block">
+      <div class="help-circ-img"><img src="images/sleep.png" alt="Shelter" /></div>
+     <div class="help-circ-title">Emergency Help</div>
+      <div class="help-circ-desc">
+        Lost Pet Reporting<br>
+        24-Hour Vet & Emergency Contacts<br>
+        Local Shelter Finder
+      </div>
+    </div>
+  </div>
+  <div class="partner-section-title">Our Partners</div>
+  <div class="contact-partners">
+    <div class="contact-partner">
+      <img src="images/dogiess.png" alt="Rescue Center" />
+      City Animal Rescue Center
+    </div>
+    <div class="contact-partner">
+      <img src="images/doc 2.png" alt="Cats Forever" />
+      Cats Forever Foundation
+    </div>
+    <div class="contact-partner">
+      <img src="images/doc i.png" alt="Vet Hospital" />
+      PetCare Veterinary Hospital
+    </div>
+  </div>
+</div>
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-logo">
+      <img src="images/logo.png" alt="Petyz Logo" />
+      <p>Adopt Happiness, One Pet at a Time</p>
+    </div>
+    <div class="footer-section">
+      <h4>About Us</h4>
+      <ul>
+        <li><a href="#">Who We Are</a></li>
+        <li><a href="#">Our Mission</a></li>
+        <li><a href="#">How It Works</a></li>
+        <li><a href="#">Success Stories</a></li>
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">Browse Pets</a></li>
+        <li><a href="#">Adopt a Pet</a></li>
+        <li><a href="#">Donate</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h4>Contact & Social</h4>
+      <p>123 Pet Street, Chennai, TN</p>
+      <p>+91-90000-12345</p>
+      <p>hello@pawfeetmatch.com</p>
+      <p>+91 12345 67890</p>
+    </div>
+    <div class="footer-social">
+      <h4>Follow Us On :</h4>
+      <div class="social-icons">
+        <a href="#"><img src="images/f.png" alt="Facebook"></a>
+        <a href="#"><img src="images/i.jpg" alt="Instagram"></a>
+        <a href="#"><img src="images/t.png" alt="Twitter"></a>
+        <a href="#"><img src="images/y.jpg" alt="YouTube"></a>
+      </div>
+    </div>
+    <div class="footer-pet">
+      <img src="images/footer img.png" alt="Pet Image" />
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2025 Petyz Match. All rights reserved. | Terms & Conditions | Privacy Policy
+  </div>
+</footer>
+<script>
+  // Profile dropdown toggle and outside click close
+  const profileBtn = document.getElementById('profileBtn');
+  const profileDropdown = document.getElementById('profileDropdown');
+  if(profileBtn && profileDropdown){
+    profileBtn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      profileDropdown.classList.toggle('active');
+    });
+    document.addEventListener('click', function(e) {
+      if (profileDropdown.classList.contains('active') &&
+          !profileDropdown.contains(e.target) &&
+          e.target !== profileBtn) {
+        profileDropdown.classList.remove('active');
+      }
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === "Escape") {
+        profileDropdown.classList.remove('active');
+      }
+    });
+  }
+  // Silent button opens top popup
+  const topPopup = document.getElementById('topPopup');
+  const silentBtn = document.getElementById('silentBtn');
+  const closeTopPopup = document.getElementById('closeTopPopup');
+  if (silentBtn && topPopup && closeTopPopup) {
+    silentBtn.addEventListener('click', () => {
+      topPopup.classList.add('show');
+      window.clearTimeout(window._popupTimeout);
+      window._popupTimeout = setTimeout(() => {
+        topPopup.classList.remove('show');
+      }, 6000);
+    });
+    closeTopPopup && closeTopPopup.addEventListener('click', () => {
+      topPopup.classList.remove('show');
+    });
+  }
+</script>
+</body>
+</html>
